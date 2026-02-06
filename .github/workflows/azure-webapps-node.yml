@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Language Translator with Indian Languages</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to right, #4a6fa5, #3d5a80);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .language-selectors {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .language-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .language-box h3 {
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .language-box h3 i {
+            color: #4a6fa5;
+        }
+
+        .select-container {
+            position: relative;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            background-color: white;
+            appearance: none;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #4a6fa5;
+        }
+
+        .select-container i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            pointer-events: none;
+        }
+
+        .swap-btn {
+            align-self: center;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .swap-btn:hover {
+            background-color: #3d5a80;
+            transform: rotate(180deg);
+        }
+
+        .text-areas {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .text-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .text-container h3 {
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+            transition: border-color 0.3s;
+            line-height: 1.5;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4a6fa5;
+        }
+
+        .translation-controls {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        .translate-btn {
+            background: linear-gradient(to right, #4a6fa5, #3d5a80);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .translate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .translate-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            background-color: #f0f4f8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: #4a6fa5;
+            color: white;
+        }
+
+        .char-count {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+            text-align: right;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .indian-languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .lang-tag {
+            background-color: #f0f4f8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .language-selectors, .text-areas {
+                flex-direction: column;
+            }
+            
+            .swap-btn {
+                align-self: center;
+                margin-top: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4a6fa5;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #4a6fa5;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-language"></i> Multi-Language Translator</h1>
+            <p>Translate text between English and Indian languages including Tamil, Hindi, Telugu, and more</p>
+            <div class="indian-languages">
+                <span class="lang-tag">Tamil</span>
+                <span class="lang-tag">Hindi</span>
+                <span class="lang-tag">Telugu</span>
+                <span class="lang-tag">Kannada</span>
+                <span class="lang-tag">Malayalam</span>
+                <span class="lang-tag">Marathi</span>
+                <span class="lang-tag">Gujarati</span>
+                <span class="lang-tag">Punjabi</span>
+                <span class="lang-tag">Bengali</span>
+                <span class="lang-tag">Urdu</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="language-selectors">
+                <div class="language-box">
+                    <h3><i class="fas fa-arrow-down"></i> Source Language</h3>
+                    <div class="select-container">
+                        <select id="sourceLanguage">
+                            <option value="auto">Auto Detect</option>
+                            <option value="en">English</option>
+                            <option value="ta">Tamil</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="mr">Marathi</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="bn">Bengali</option>
+                            <option value="ur">Urdu</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <button class="swap-btn" id="swapLanguages">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+
+                <div class="language-box">
+                    <h3><i class="fas fa-arrow-up"></i> Target Language</h3>
+                    <div class="select-container">
+                        <select id="targetLanguage">
+                            <option value="ta">Tamil</option>
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="mr">Marathi</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="bn">Bengali</option>
+                            <option value="ur">Urdu</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-areas">
+                <div class="text-container">
+                    <h3><i class="fas fa-keyboard"></i> Text to Translate</h3>
+                    <textarea id="sourceText" placeholder="Enter text to translate...">வணக்கம்! இது ஒரு தமிழ் மொழி மொழிபெயர்ப்பு பயன்பாடு.</textarea>
+                    <div class="char-count">Characters: <span id="sourceCharCount">0</span></div>
+                </div>
+
+                <div class="text-container">
+                    <h3><i class="fas fa-globe-asia"></i> Translated Text</h3>
+                    <textarea id="translatedText" placeholder="Translation will appear here..." readonly></textarea>
+                    <div class="char-count">Characters: <span id="targetCharCount">0</span></div>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="copyBtn">
+                            <i class="far fa-copy"></i> Copy Text
+                        </button>
+                        <button class="action-btn" id="speakBtn">
+                            <i class="fas fa-volume-up"></i> Speak
+                        </button>
+                        <button class="action-btn" id="clearBtn">
+                            <i class="fas fa-trash-alt"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+                <p>Translating...</p>
+            </div>
+
+            <div class="translation-controls">
+                <button class="translate-btn" id="translateBtn">
+                    <i class="fas fa-language"></i> Translate Text
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by Google Translate API • Supports 100+ languages including all major Indian languages</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Text copied to clipboard!</div>
+
+    <script>
+        // DOM Elements
+        const sourceText = document.getElementById('sourceText');
+        const translatedText = document.getElementById('translatedText');
+        const sourceLanguage = document.getElementById('sourceLanguage');
+        const targetLanguage = document.getElementById('targetLanguage');
+        const translateBtn = document.getElementById('translateBtn');
+        const swapBtn = document.getElementById('swapLanguages');
+        const copyBtn = document.getElementById('copyBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const notification = document.getElementById('notification');
+        const sourceCharCount = document.getElementById('sourceCharCount');
+        const targetCharCount = document.getElementById('targetCharCount');
+
+        // Initialize character count
+        updateCharCount();
+        
+        // Character count update
+        sourceText.addEventListener('input', updateCharCount);
+        translatedText.addEventListener('input', updateCharCount);
+        
+        function updateCharCount() {
+            sourceCharCount.textContent = sourceText.value.length;
+            targetCharCount.textContent = translatedText.value.length;
+        }
+
+        // Language mapping for display
+        const languageNames = {
+            'auto': 'Auto Detect',
+            'en': 'English',
+            'ta': 'Tamil',
+            'hi': 'Hindi',
+            'te': 'Telugu',
+            'kn': 'Kannada',
+            'ml': 'Malayalam',
+            'mr': 'Marathi',
+            'gu': 'Gujarati',
+            'pa': 'Punjabi',
+            'bn': 'Bengali',
+            'ur': 'Urdu',
+            'es': 'Spanish',
+            'fr': 'French',
+            'de': 'German',
+            'zh': 'Chinese',
+            'ja': 'Japanese'
+        };
+
+        // Swap languages function
+        swapBtn.addEventListener('click', () => {
+            const sourceLang = sourceLanguage.value;
+            const targetLang = targetLanguage.value;
+            
+            // Don't swap if source is auto-detect
+            if (sourceLang !== 'auto') {
+                sourceLanguage.value = targetLang;
+                targetLanguage.value = sourceLang;
+                
+                // Also swap the text
+                const sourceTextValue = sourceText.value;
+                sourceText.value = translatedText.value;
+                translatedText.value = sourceTextValue;
+                
+                updateCharCount();
+                showNotification('Languages swapped!');
+            } else {
+                showNotification('Cannot swap when source language is set to Auto Detect');
+            }
+        });
+
+        // Copy to clipboard function
+        copyBtn.addEventListener('click', async () => {
+            if (!translatedText.value.trim()) {
+                showNotification('No text to copy');
+                return;
+            }
+            
+            try {
+                await navigator.clipboard.writeText(translatedText.value);
+                showNotification('Text copied to clipboard!');
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+                showNotification('Failed to copy text');
+            }
+        });
+
+        // Text-to-speech function
+        speakBtn.addEventListener('click', () => {
+            if (!translatedText.value.trim()) {
+                showNotification('No text to speak');
+                return;
+            }
+            
+            // Get target language code for speech
+            const langCode = targetLanguage.value;
+            
+            // Create speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(translatedText.value);
+            utterance.lang = langCode;
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+            showNotification('Speaking translated text...');
+        });
+
+        // Clear text function
+        clearBtn.addEventListener('click', () => {
+            sourceText.value = '';
+            translatedText.value = '';
+            updateCharCount();
+            showNotification('Text cleared');
+        });
+
+        // Translation function using Google Translate API
+        translateBtn.addEventListener('click', async () => {
+            const text = sourceText.value.trim();
+            if (!text) {
+                showNotification('Please enter text to translate');
+                return;
+            }
+            
+            const sourceLang = sourceLanguage.value;
+            const targetLang = targetLanguage.value;
+            
+            // Show loading indicator
+            loadingIndicator.style.display = 'block';
+            translateBtn.disabled = true;
+            
+            try {
+                // In a real implementation, you would use a backend server to call Google Translate API
+                // For this demo, we'll simulate the API call with a timeout
+                
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // This is a mock translation - in a real app, you would call the Google Translate API
+                // For demonstration, we'll use a simple mock translation
+                const translated = await mockTranslate(text, sourceLang, targetLang);
+                
+                translatedText.value = translated;
+                updateCharCount();
+                showNotification(`Translated from ${languageNames[sourceLang]} to ${languageNames[targetLang]}`);
+            } catch (error) {
+                console.error('Translation error:', error);
+                showNotification('Translation failed. Please try again.');
+                translatedText.value = "Translation error. Please check your connection and try again.";
+            } finally {
+                // Hide loading indicator
+                loadingIndicator.style.display = 'none';
+                translateBtn.disabled = false;
+            }
+        });
+
+        // Mock translation function (replace with real API call)
+        async function mockTranslate(text, sourceLang, targetLang) {
+            // This is a mock function - replace with actual Google Translate API call
+            
+            // Sample translations for demonstration
+            const sampleTranslations = {
+                'en-ta': {
+                    'Hello! This is a Tamil language translation application.': 'வணக்கம்! இது ஒரு தமிழ் மொழி மொழிபெயர்ப்பு பயன்பாடு.',
+                    'How are you?': 'நீங்கள் எப்படி இருக்கிறீர்கள்?',
+                    'I want to learn Tamil language.': 'நான் தமிழ் மொழி கற்றுக்கொள்ள வேண்டும்.'
+                },
+                'ta-en': {
+                    'வணக்கம்! இது ஒரு தமிழ் மொழி மொழிபெயர்ப்பு பயன்பாடு.': 'Hello! This is a Tamil language translation application.',
+                    'நீங்கள் எப்படி இருக்கிறீர்கள்?': 'How are you?',
+                    'நான் தமிழ் மொழி கற்றுக்கொள்ள வேண்டும்.': 'I want to learn Tamil language.'
+                },
+                'en-hi': {
+                    'Hello! This is a Tamil language translation application.': 'नमस्ते! यह एक तमिल भाषा अनुवाद अनुप्रयोग है।',
+                    'How are you?': 'आप कैसे हैं?'
+                },
+                'hi-en': {
+                    'नमस्ते! यह एक तमिल भाषा अनुवाद अनुप्रयोग है।': 'Hello! This is a Tamil language translation application.',
+                    'आप कैसे हैं?': 'How are you?'
+                }
+            };
+            
+            const translationKey = `${sourceLang === 'auto' ? 'en' : sourceLang}-${targetLang}`;
+            
+            // Return mock translation if available, otherwise simulate translation
+            if (sampleTranslations[translationKey] && sampleTranslations[translationKey][text]) {
+                return sampleTranslations[translationKey][text];
+            }
+            
+            // Simulate a translation by adding a prefix
+            return `[Translated from ${languageNames[sourceLang]} to ${languageNames[targetLang]}] ${text}`;
+        }
+
+        // Real Google Translate API implementation (requires API key)
+        /*
+        async function translateText(text, sourceLang, targetLang) {
+            const apiKey = 'YOUR_GOOGLE_TRANSLATE_API_KEY';
+            const url = `https://translation.googleapis.com/language/translate/v2?key=${apiKey}`;
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    q: text,
+                    source: sourceLang === 'auto' ? '' : sourceLang,
+                    target: targetLang,
+                    format: 'text'
+                })
+            });
+            
+            const data = await response.json();
+            return data.data.translations[0].translatedText;
+        }
+        */
+
+        // Notification function
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto-translate when Enter is pressed with Ctrl/Cmd
+        sourceText.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                translateBtn.click();
+            }
+        });
+
+        // Initialize with a sample translation
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set sample text based on selected languages
+            const sourceLang = sourceLanguage.value;
+            const targetLang = targetLanguage.value;
+            
+            if (sourceLang === 'auto' || sourceLang === 'en') {
+                sourceText.value = 'Hello! This is a Tamil language translation application.';
+            } else if (sourceLang === 'ta') {
+                sourceText.value = 'வணக்கம்! இது ஒரு தமிழ் மொழி மொழிபெயர்ப்பு பயன்பாடு.';
+            } else if (sourceLang === 'hi') {
+                sourceText.value = 'नमस्ते! यह एक तमिल भाषा अनुवाद अनुप्रयोग है।';
+            }
+            
+            updateCharCount();
+        });
+    </script>
+</body>
+</html>
